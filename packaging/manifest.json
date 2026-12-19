@@ -1,0 +1,102 @@
+{
+  "$schema": "../node_modules/@anthropic-ai/mcpb/schemas/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "picsha-ai-mcp-ingest-folder",
+  "display_name": "Picsha Folder Ingest",
+  "version": "0.0.0",
+  "description": "Upload folders from this computer into your Picsha library, with folders as collections and tags.",
+  "long_description": "Imports a folder tree from your computer into a Picsha AI library. Each folder path becomes a collection (\"animals/cats\") and its folder names become tags. Files the library already holds are skipped by content hash, and XMP sidecars are applied to their photos. Imports run in the background, resume after an interruption, and only add to the library: the folder is only read, and nothing in Picsha is changed or deleted.\n\nClaude can scan a folder first to show the plan (library, file counts, collections, duplicates) before anything is uploaded. Sign in to Picsha from Claude when it asks, or paste an API key below. The server reads only the folders you choose below.",
+  "author": {
+    "name": "Picsha AI",
+    "url": "https://www.picsha.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/picsha-ai/mcp-server-folder-ingest"
+  },
+  "homepage": "https://www.picsha.ai",
+  "documentation": "https://github.com/picsha-ai/mcp-server-folder-ingest#readme",
+  "support": "https://github.com/picsha-ai/mcp-server-folder-ingest/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/cli.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/dist/cli.js",
+        "mcp",
+        "${user_config.allowed_folders}"
+      ],
+      "env": {
+        "PICSHA_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "sign_in",
+      "description": "Signs in to Picsha in the browser instead of an API key, and shows or switches the library imports go to."
+    },
+    {
+      "name": "scan_folder",
+      "description": "Dry run: the import plan for a folder (library, files by type, skipped files, duplicates, collections, tags, examples). Uploads nothing."
+    },
+    {
+      "name": "ingest_folder",
+      "description": "Starts importing a folder into the Picsha library in the background, or resumes an unfinished import."
+    },
+    {
+      "name": "get_ingest_status",
+      "description": "Progress of an import: counts, bytes, rate, time left and failures."
+    },
+    {
+      "name": "list_ingest_jobs",
+      "description": "Recent imports on this computer."
+    },
+    {
+      "name": "cancel_ingest",
+      "description": "Stops an import. Uploaded files stay; running the import again resumes it."
+    }
+  ],
+  "keywords": [
+    "picsha",
+    "dam",
+    "digital asset management",
+    "photos",
+    "upload",
+    "import",
+    "folders",
+    "xmp"
+  ],
+  "license": "MIT",
+  "privacy_policies": [
+    "https://www.picsha.ai/privacy"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Picsha API key (optional)",
+      "description": "Leave empty to sign in to Picsha from Claude instead (recommended: imports then go to the same library as the Picsha connector). With a key (sk_...), files go to the library the key belongs to.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    },
+    "allowed_folders": {
+      "type": "directory",
+      "title": "Folders Claude may import",
+      "description": "Only folders inside these can be scanned or imported. Your home folder itself, system folders and hidden folders are always refused.",
+      "multiple": true,
+      "required": true
+    }
+  }
+}

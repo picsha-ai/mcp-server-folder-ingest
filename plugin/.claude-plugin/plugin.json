@@ -1,0 +1,69 @@
+{
+  "name": "picsha-folder-ingest",
+  "version": "0.1.1",
+  "description": "Upload folders from this computer into your Picsha library: folder paths become collections and tags, duplicates are skipped, XMP sidecars are applied, and imports resume after an interruption.",
+  "author": {
+    "name": "Picsha AI",
+    "url": "https://www.picsha.ai"
+  },
+  "homepage": "https://www.picsha.ai",
+  "repository": "https://github.com/picsha-ai/mcp-server-folder-ingest",
+  "license": "MIT",
+  "keywords": [
+    "picsha",
+    "dam",
+    "digital asset management",
+    "photos",
+    "upload",
+    "import",
+    "folders",
+    "xmp"
+  ],
+  "icon": "icon.png",
+  "documentationUrl": "https://github.com/picsha-ai/mcp-server-folder-ingest/tree/main/plugin#readme",
+  "supportUrl": "https://github.com/picsha-ai/mcp-server-folder-ingest/issues",
+  "privacyPolicyUrl": "https://www.picsha.ai/privacy",
+  "network": {
+    "hosts": [
+      "api.picsha.ai",
+      "clerk.picsha.ai",
+      "picsha-assets.s3.us-east-1.amazonaws.com"
+    ]
+  },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Picsha API key (optional)",
+      "description": "Leave empty to sign in to Picsha from Claude instead (recommended: imports then go to the same library as the Picsha connector). With a key (sk_...), files go to the library the key belongs to.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    },
+    "folder": {
+      "type": "directory",
+      "title": "Folder Claude may import",
+      "description": "Only folders inside this one can be scanned or imported. Your home folder itself, system folders and hidden folders are always refused.",
+      "required": true
+    },
+    "more_folders": {
+      "type": "string",
+      "title": "More folders (optional)",
+      "description": "Other folders Claude may import, separated by : on macOS or ; on Windows.",
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "picsha-folder-ingest": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/picsha-folder-ingest.cjs",
+        "mcp",
+        "${user_config.folder}"
+      ],
+      "env": {
+        "PICSHA_API_KEY": "${user_config.api_key}",
+        "PICSHA_ALLOWED_ROOTS": "${user_config.more_folders}"
+      }
+    }
+  }
+}

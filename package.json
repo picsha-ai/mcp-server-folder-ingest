@@ -1,0 +1,45 @@
+{
+  "name": "@picsha-ai/mcp-ingest-folder",
+  "version": "0.1.1",
+  "description": "Upload a local folder tree into a Picsha AI library: a CLI and a local MCP server.",
+  "type": "module",
+  "bin": {
+    "picsha-ai-mcp-ingest-folder": "dist/cli.js",
+    "picsha": "dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/core/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/picsha-ai/mcp-server-folder-ingest.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "picomatch": "^4.0.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@types/node": "^20.19.0",
+    "@types/picomatch": "^4.0.3",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.2"
+  },
+  "private": true
+}

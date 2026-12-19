@@ -1,0 +1,17 @@
+{
+  "name": "picsha-ai",
+  "owner": {
+    "name": "Picsha AI",
+    "url": "https://www.picsha.ai"
+  },
+  "metadata": {
+    "description": "Claude plugins from Picsha AI."
+  },
+  "plugins": [
+    {
+      "name": "picsha-folder-ingest",
+      "source": "./plugin",
+      "description": "Upload folders from this computer into your Picsha library."
+    }
+  ]
+}
