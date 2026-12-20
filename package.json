@@ -5,6 +5,7 @@
   "type": "module",
   "bin": {
     "picsha-ai-mcp-ingest-folder": "dist/cli.js",
+    "mcp-ingest-folder": "dist/cli.js",
     "picsha": "dist/cli.js"
   },
   "exports": {
@@ -41,5 +42,20 @@
     "typescript": "^5.9.3",
     "vitest": "^4.1.2"
   },
-  "private": true
+  "homepage": "https://www.picsha.ai/docs/mcp#importing-folders-from-your-computer",
+  "bugs": {
+    "url": "https://github.com/picsha-ai/mcp-server-folder-ingest/issues"
+  },
+  "keywords": [
+    "picsha",
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "digital-asset-management",
+    "upload",
+    "folder"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }
