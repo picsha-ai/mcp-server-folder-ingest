@@ -11,11 +11,19 @@ It comes in two forms that share one core:
 
 ## Status
 
-Version 0.1.1. The Claude Desktop bundle is on the [releases page](https://github.com/picsha-ai/mcp-server-folder-ingest/releases); it is not yet on npm. It needs Picsha API 1.0.178 or later.
+Version 0.1.1, on npm as [`@picsha-ai/mcp-ingest-folder`](https://www.npmjs.com/package/@picsha-ai/mcp-ingest-folder). The Claude Desktop bundle is on the [releases page](https://github.com/picsha-ai/mcp-server-folder-ingest/releases). It needs Picsha API 1.0.178 or later.
 
-## Build from source
+## Install
 
 Node 20 or later.
+
+```bash
+npm install -g @picsha-ai/mcp-ingest-folder   # puts `picsha` on your PATH
+```
+
+Or run it without installing: `npx @picsha-ai/mcp-ingest-folder scan ~/Pictures/Brand`.
+
+## Build from source
 
 ```bash
 npm install
@@ -102,6 +110,19 @@ Claude Code:
 
 ```bash
 claude mcp add picsha-ingest-folder -- picsha mcp ~/Pictures/Brand
+```
+
+Without a global install, use `npx` as the command:
+
+```json
+{
+  "mcpServers": {
+    "picsha-ingest-folder": {
+      "command": "npx",
+      "args": ["-y", "@picsha-ai/mcp-ingest-folder", "mcp", "/Users/you/Pictures/Brand"]
+    }
+  }
+}
 ```
 
 The server uses the sign-in from `picsha login` (or Claude signs in with `sign_in`). To use an API key instead, add `PICSHA_API_KEY` to its environment.
