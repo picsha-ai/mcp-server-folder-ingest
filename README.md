@@ -11,7 +11,7 @@ It comes in two forms that share one core:
 
 ## Status
 
-Version 0.1.1, on npm as [`@picsha-ai/mcp-ingest-folder`](https://www.npmjs.com/package/@picsha-ai/mcp-ingest-folder). The Claude Desktop bundle is on the [releases page](https://github.com/picsha-ai/mcp-server-folder-ingest/releases). It needs Picsha API 1.0.178 or later.
+Version 0.1.2, on npm as [`@picsha-ai/mcp-ingest-folder`](https://www.npmjs.com/package/@picsha-ai/mcp-ingest-folder). The Claude Desktop bundle is on the [releases page](https://github.com/picsha-ai/mcp-server-folder-ingest/releases). It is listed on the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=ai.picsha/folder-ingest) as `ai.picsha/folder-ingest`. It needs Picsha API 1.0.178 or later.
 
 ## Install
 

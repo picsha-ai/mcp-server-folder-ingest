@@ -1,6 +1,6 @@
 {
   "name": "picsha-folder-ingest",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Upload folders from this computer into your Picsha library: folder paths become collections and tags, duplicates are skipped, XMP sidecars are applied, and imports resume after an interruption.",
   "author": {
     "name": "Picsha AI",
