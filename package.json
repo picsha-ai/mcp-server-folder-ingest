@@ -1,6 +1,7 @@
 {
   "name": "@picsha-ai/mcp-ingest-folder",
-  "version": "0.1.1",
+  "mcpName": "ai.picsha/folder-ingest",
+  "version": "0.1.2",
   "description": "Upload a local folder tree into a Picsha AI library: a CLI and a local MCP server.",
   "type": "module",
   "bin": {
