@@ -83,8 +83,11 @@ There are two packages, both built by `npm run package`:
 - **Claude plugin:** the `plugin/` folder, listed by `.claude-plugin/marketplace.json`. This is the route to Claude's plugin directory. In Claude Code:
 
   ```
-  /plugin install picsha-folder-ingest --marketplace picsha-ai/mcp-server-folder-ingest
+  /plugin marketplace add picsha-ai/mcp-server-folder-ingest
+  /plugin install picsha-folder-ingest@picsha-ai
   ```
+
+  With Claude Code 2.1.275 or later, `/plugin install picsha-folder-ingest --marketplace picsha-ai/mcp-server-folder-ingest` does both in one step.
 
   The plugin asks for the folders Claude may import and, optionally, an API key (kept in Claude's credential store). Without a key, Claude signs in with the `sign_in` tool. Its README is what the directory shows.
 - **Claude Desktop bundle:** `bundles/picsha-folder-ingest-<version>.mcpb`. Open the file to install it in Claude Desktop. The directory no longer lists `.mcpb` bundles, so this is for direct installs, for example from a GitHub release.
