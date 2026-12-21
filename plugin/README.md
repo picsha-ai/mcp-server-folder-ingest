@@ -7,8 +7,11 @@ Upload folders from your computer into a [Picsha AI](https://www.picsha.ai) libr
 In Claude Code:
 
 ```
-/plugin install picsha-folder-ingest --marketplace picsha-ai/mcp-server-folder-ingest
+/plugin marketplace add picsha-ai/mcp-server-folder-ingest
+/plugin install picsha-folder-ingest@picsha-ai
 ```
+
+With Claude Code 2.1.275 or later, `/plugin install picsha-folder-ingest --marketplace picsha-ai/mcp-server-folder-ingest` does both in one step.
 
 In the Claude desktop app, add the marketplace `picsha-ai/mcp-server-folder-ingest` under **Add plugins** and install **Picsha Folder Ingest**.
 
